@@ -1,25 +1,25 @@
+# Data: fetch with `ckd-xai download`
+/data/
 
-# Raw NHANES datasets
-data/raw/
-
-data/processed/
-
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
-
-# Virtual environments
-venv/
+*.egg-info/
 .venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+dist/
+build/
 
-# Jupyter checkpoints
-.ipynb_checkpoints/
+# Web
+node_modules/
 
-# Temporary files
-*.tmp
-*.log
+# Editors and systems
 .DS_Store
-
-outputs/CKD_SHAP_Stage15_Backup.zip
+.ipynb_checkpoints/
 *.code-workspace
-reports/BPQ101D_full_audit.txt
+*.log
+*.tmp

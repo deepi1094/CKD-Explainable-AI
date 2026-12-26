@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ckd-xai"
+version = "2.1.0"
+description = "Explainable screening-style models for CKD-associated kidney markers in NHANES 2021-2023"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "joblib>=1.4",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pydantic>=2.9",
+    "scikit-learn>=1.10,<1.11",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+train = ["shap>=0.46"]
+dashboard = ["streamlit>=1.69,<2"]
+dev = ["httpx2", "mypy>=1.13", "pandas-stubs", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "shap>=0.46", "streamlit>=1.69,<2"]
+
+[project.scripts]
+ckd-xai = "ckd_xai.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ckd_xai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::UserWarning:ckd_xai", "error::RuntimeWarning:ckd_xai"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PTH", "RUF", "N"]
+ignore = ["N803", "N806"]
+
+[tool.mypy]
+packages = ["ckd_xai"]
+mypy_path = "src"
+check_untyped_defs = true
+ignore_missing_imports = true

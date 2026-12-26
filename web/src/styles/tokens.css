@@ -1,0 +1,38 @@
+/* Colour: Sanzo Wada, A Dictionary of Color Combinations, no. 336.
+   Only these four inks are used. Every other value is one of them thinned. */
+@font-face {
+  font-family: "Hepta Slab";
+  src: url("@fontsource-variable/hepta-slab/files/hepta-slab-latin-wght-normal.woff2") format("woff2");
+  font-weight: 1 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --russet: #793327; /* Hay's Russet: blood, before the filter */
+  --pink: #f37f94; /* Eosine Pink: the stain that shows the tissue */
+  --lemon: #ffefae; /* Pale Lemon Yellow: filtrate, after the filter */
+  --olive: #42533e; /* Blackish Olive: reading ink */
+
+  --paper: color-mix(in srgb, var(--lemon) 45%, white);
+  --lemon-deep: color-mix(in srgb, var(--olive) 14%, var(--lemon));
+  --line: color-mix(in srgb, var(--olive) 32%, var(--lemon));
+  --ink-soft: color-mix(in srgb, var(--olive) 88%, var(--lemon));
+
+  --display: "Hepta Slab", Rockwell, serif;
+  --text: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+
+  --size-1: 0.875rem;
+  --size-2: 1rem;
+  --size-3: 1.25rem;
+  --size-4: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+  --size-5: clamp(1.7rem, 1.1rem + 2.2vw, 2.9rem);
+
+  --edge: max(clamp(1rem, 4vw, 3.5rem), calc((100vw - 84rem) / 2));
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

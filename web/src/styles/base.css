@@ -1,0 +1,203 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+  accent-color: var(--russet);
+  scrollbar-color: var(--russet) var(--lemon-deep);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--lemon);
+  color: var(--olive);
+  font: 400 var(--size-2) / 1.55 var(--text);
+  caret-color: var(--russet);
+}
+::selection {
+  background: var(--pink);
+  color: var(--russet);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--russet);
+  font-family: var(--display);
+  font-weight: 560;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--size-4);
+}
+h3 {
+  font-size: var(--size-3);
+}
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+a {
+  color: var(--russet);
+  text-underline-offset: 0.2em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--russet);
+  outline-offset: 3px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-weight: 650;
+}
+.number {
+  text-align: right;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons */
+.button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--russet);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--russet);
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+.button:active {
+  transform: scale(0.97);
+}
+.button[aria-pressed="true"] {
+  background: var(--russet);
+  color: var(--lemon);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:not([aria-pressed="true"]):hover {
+    background: var(--lemon-deep);
+  }
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Range */
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 22px;
+  margin-top: -8px;
+  border: 2px solid var(--russet);
+  border-radius: 11px;
+  background: var(--pink);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 30px;
+  height: 18px;
+  border: 2px solid var(--russet);
+  border-radius: 11px;
+  background: var(--pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--lemon);
+  color: var(--russet);
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* High contrast mode removes backgrounds. These carry meaning, so they keep theirs. */
+@media (forced-colors: active) {
+  .pad,
+  .pad i,
+  .fill,
+  .bar,
+  .share i,
+  .flow i {
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .tabs,
+  .button-row,
+  .skip {
+    display: none;
+  }
+  section,
+  tr,
+  figure {
+    break-inside: avoid;
+  }
+}

@@ -1,200 +1,100 @@
-# Explainable AI for Chronic Kidney Disease (CKD) Classification
+# Explainable AI for chronic kidney disease
 
-## 1. Project Overview
+How well can kidney trouble be suspected from things a clinic can ask or measure, without a blood or urine test? And can the model say exactly why?
 
-This project explores Machine Learning and Explainable Artificial Intelligence (XAI) techniques to classify patterns associated with Chronic Kidney Disease (CKD) using publicly available health data from the CDC National Health and Nutrition Examination Survey (NHANES).
+This project answers both with public CDC survey data (NHANES, August 2021 to August 2023), a model whose explanations are exact, and an interactive dashboard.
 
-The project focuses on classification performance, model interpretability, and the limitations of using cross-sectional health data.
+**[Open the live dashboard](https://ckd-explainable-ai-imbnvfjknegkvdhrbh46z8.streamlit.app/)**
 
-## 2. Interactive Dashboard
+![The filter: Test people as dots above and below a membrane](docs/images/filter.png)
 
-An interactive dashboard was developed using Streamlit to explore model performance, confusion matrices, and SHAP-based explainability.
+> For research and teaching only. It does not diagnose anyone and must not guide care.
 
-**[🚀 Launch Live Dashboard](https://ckd-explainable-ai-imbnvfjknegkvdhrbh46z8.streamlit.app/)**
+## Results
 
-### Dashboard Preview
+Measured on 806 held-out adults who had not been told of kidney disease. Ranges are 95%.
 
-![CKD Explainable AI Dashboard](dashboard/dashboard_preview.png)
+| Model | PR-AUC | ROC-AUC | Cases found | Cut-off |
+|---|---|---|---:|---:|
+| First version, logistic regression (rebuilt) | 0.366 (0.305 to 0.454) | 0.752 (0.703 to 0.799) | 10% | 50% |
+| **Additive logistic (used)** | 0.495 (0.414 to 0.581) | 0.819 (0.774 to 0.857) | 88% | 10.1% |
+| Random forest | 0.498 (0.416 to 0.585) | 0.832 (0.792 to 0.867) | 86% | 12.0% |
+| Gradient boosting | 0.501 (0.420 to 0.586) | 0.829 (0.784 to 0.865) | 88% | 10.0% |
 
-### Dashboard Features
+Read these with care:
 
-- Interactive model performance comparisons.
-- PR-AUC, ROC-AUC and other evaluation metrics.
-- Model-specific confusion matrix visualizations.
-- SHAP summary plots and feature importance.
-- Research methodology and project limitations.
+- **People who already knew are left out.** 189 people had been told of kidney disease. Finding them again is easy and useless, and with them included the PR-AUC reads 0.540.
+- **Most of the jump in cases found is the cut-off.** With as many false alarms as the new model, the first version would have found 77%. Better inputs account for the rest: PR-AUC rose by 0.128 (95% range 0.054 to 0.198).
+- **72% of the people the model flags have no marker.**
+- **It works unevenly by age.** It finds 26% of cases under 40. From 70 it finds 99%, but by flagging nearly everyone.
+- **Expect less on new people.** Cross-validated PR-AUC is 0.425. Age alone reaches 0.322.
+- **Weighted to US adults,** it would find 84% of cases and flag 40% of everyone.
 
-## 3. Research Question
+The three new models tie in cross-validation. The additive one is used because each prediction splits exactly into one effect per answer. See the [model card](docs/model-card.md).
 
-How effectively can machine learning models classify CKD-associated patterns from public health data, and how can Explainable AI methods help interpret their predictions?
+## The dashboard
 
-## 4. Objectives
+| | |
+|---|---|
+| ![A form whose answers colour the pads of a dipstick](docs/images/person.png) | ![A curve of what the model learned about age](docs/images/drivers.png) |
+| **Try a person.** Each pad shows what one answer does to the risk. | **What drives it.** The curves are the whole model. |
 
-- Collect and preprocess publicly available NHANES data.
-- Calculate kidney-related health indicators.
-- Define a CKD-associated marker classification target.
-- Perform exploratory data analysis.
-- Develop and compare machine learning classification models.
-- Evaluate model performance on an independent test set.
-- Apply SHAP to understand model predictions.
-- Examine model limitations and reliability.
+The design takes the kidney's own job as its idea. The cut-off is the pore size of a filter: move it and people pass through or are held back. All scoring happens in the browser, so answers never leave the page.
 
-## 5. Dataset
+## Run it
 
-**Source:** CDC National Health and Nutrition Examination Survey (NHANES), August 2021–August 2023.
+Needs Python 3.12 or newer. Node 20.19 or newer is needed only to change the dashboard.
 
-**Website:** https://www.cdc.gov/nchs/nhanes/
-
-The study uses adult participants aged 18 years and above with complete kidney-related measurements.
-
-| Dataset Information | Count |
-|---|---:|
-| Total merged records | 11,933 |
-| Eligible adults with complete kidney measurements | 5,552 |
-| Positive CKD-associated marker patterns | 949 |
-| Negative CKD-associated marker patterns | 4,603 |
-
-## 6. Target Definition
-
-The classification target is `CKD_Pattern`.
-
-A participant is classified as positive when either:
-
-- Estimated glomerular filtration rate (eGFR) is below 60 mL/min/1.73 m², OR
-- Urine albumin-to-creatinine ratio (ACR) is at least 30 mg/g.
-
-Otherwise, the participant is classified as negative.
-
-**Important:** This represents a single-measurement CKD-associated marker pattern. It does not establish a clinical CKD diagnosis, which requires evidence of persistence or other qualifying clinical findings.
-
-## 7. Machine Learning Models
-
-Three classification algorithms were developed:
-
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
-
-The dataset was divided into stratified training, validation, and test sets.
-
-| Dataset | Samples |
-|---|---:|
-| Training | 3,886 |
-| Validation | 832 |
-| Testing | 834 |
-
-Preprocessing steps included missing-value imputation, categorical encoding, and numerical feature scaling. Preprocessing parameters were fitted using training data.
-
-## 8. Final Model Evaluation
-
-The following results were obtained on the independent test set using the default classification threshold of 0.5.
-
-| Model | PR-AUC | ROC-AUC | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.4395 | 0.7733 | 0.8357 | 0.5789 | 0.1538 | 0.2431 |
-| Random Forest | 0.4085 | 0.7572 | 0.8321 | 0.5254 | 0.2168 | 0.3069 |
-| Gradient Boosting | **0.4715** | **0.7736** | **0.8405** | **0.6471** | 0.1538 | 0.2486 |
-
-### Key Findings
-
-- Gradient Boosting achieved the highest PR-AUC (0.4715).
-- Gradient Boosting achieved the highest ROC-AUC (0.7736), narrowly ahead of Logistic Regression.
-- Random Forest achieved the highest recall (0.2168) and F1-score (0.3069).
-- All models showed relatively low positive-class recall at the default threshold.
-
-These findings indicate that many positive cases were missed.
-
-## 9. Explainable AI (SHAP)
-
-SHAP (SHapley Additive exPlanations) was used to examine model predictions and feature contributions.
-
-The analysis identified the following consistently influential features across the three models:
-
-1. `BPQ020`
-2. `BPQ101D`
-3. `INDFMPIR`
-
-These represent:
-
-- `BPQ020`: Self-reported hypertension status.
-- `BPQ101D`: Cholesterol-lowering medication use.
-- `INDFMPIR`: Family income-to-poverty ratio.
-
-SHAP explanations describe model behaviour and feature contributions; they do not establish causal relationships.
-
-## 10. Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- SHAP
-- Streamlit
-- Plotly
-- Google Colab
-- Git and GitHub
-
-## 11. Project Structure
-
-```text
-Project_01_CKD_Explainable_AI/
-│
-├── dashboard/
-│   ├── app.py
-│   └── dashboard_preview.png
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── notebooks/
-│
-├── src/
-│
-├── models/
-│
-├── outputs/
-│   ├── CKD_Final_Results/
-│   └── CKD_SHAP_Stage15_Backup_COMPLETE/
-│
-├── reports/
-│
-├── README.md
-├── requirements.txt
-└── .gitignore
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"   # or `uv sync --extra dev` for the exact locked versions
+ckd-xai serve            # dashboard and API on http://127.0.0.1:8000
 ```
 
-## 12. Limitations
+The trained model and the built dashboard are in the repository. To rebuild them:
 
-- NHANES is cross-sectional data.
-- A single measurement cannot establish persistent CKD.
-- The target represents CKD-associated marker patterns rather than confirmed clinical diagnoses.
-- The positive class is less frequent than the negative class.
-- Model sensitivity was low at the default classification threshold.
-- SHAP feature importance does not imply causation.
-- The findings should not be interpreted as clinical screening or diagnostic recommendations.
+```bash
+ckd-xai download         # about 13 MB from the CDC
+ckd-xai train            # about one minute
+cd web && npm ci && npm run build
+```
 
-## 13. Project Status
+Other ways in:
 
-Core project stages completed:
+- `streamlit run dashboard/app.py` runs what the live site runs.
+- `make test`, `make e2e` and `make lint` run every check that CI runs. `make e2e` needs Chrome.
+- `http://127.0.0.1:8000/docs` describes the API.
 
-- NHANES data collection and integration.
-- Data cleaning and preprocessing.
-- Kidney marker calculation and target definition.
-- Exploratory and statistical analysis.
-- Machine learning model development.
-- Validation and independent test evaluation.
-- SHAP-based explainability.
-- Interactive dashboard development.
-- GitHub repository publication.
-- Public dashboard deployment using Streamlit Community Cloud.
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/assess \
+  -H 'content-type: application/json' \
+  -d '{"age": 74, "sex": "Female", "diabetes": "Yes", "systolic": 152}'
+```
 
-**Live dashboard:** https://ckd-explainable-ai-imbnvfjknegkvdhrbh46z8.streamlit.app/
+## Structure
 
-## 14. Disclaimer
+```text
+src/ckd_xai/        Python package
+  data/             download, cohort and target, feature registry, split
+  modeling/         pipelines, training, evaluation, explanations, scorecard export
+  serving/          prediction service and HTTP API
+  cli.py            ckd-xai download | train | serve
+web/                dashboard source (React, TypeScript)
+dashboard/          Streamlit host and the built page
+artifacts/          trained model, report and test cases written by training
+tests/              Python tests
+docs/               model card and architecture
+archive/v1/         results and reports of the first version
+```
 
-This project is developed for educational and research purposes only.
+[How the parts fit together](docs/architecture.md)
 
-It is not a clinical diagnostic tool and must not be used to make medical decisions.
+## What counts as a case
+
+A person is positive when, on the one survey visit, eGFR is below 60 mL/min/1.73 m² (2021 CKD-EPI equation) or the urine albumin to creatinine ratio is 30 mg/g or more. Of 5,327 adults studied, 815 were. Chronic kidney disease needs such findings to last three months or more, which a single visit cannot show.
+
+## Data and credits
+
+- [NHANES August 2021 to August 2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023), CDC National Center for Health Statistics.
+- Colours: Sanzo Wada, *A Dictionary of Color Combinations*, no. 336.
+- Typefaces: Hepta Slab and Atkinson Hyperlegible Next (SIL Open Font License).

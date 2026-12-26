@@ -1,3 +1,3 @@
-streamlit
-pandas
-plotly
+# For Streamlit Community Cloud, which runs dashboard/app.py. The page scores people in the
+# browser, so the host needs nothing else. For development use: pip install -e ".[dev]"
+streamlit>=1.69,<2
